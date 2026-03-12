@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tia by the River — Louisburgh, Co. Mayo</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5f0e8;
+    --parchment: #ede5d0;
+    --deep: #1a1a14;
+    --moss: #3d4a2e;
+    --river: #4a6b5a;
+    --gold: #b5924c;
+    --warm-white: #faf7f2;
+    --text-muted: #6b6355;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--warm-white);
+    color: var(--deep);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.4rem 3rem;
+    display: flex; justify-content: space-between; align-items: center;
+    transition: background 0.4s, backdrop-filter 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(250,247,242,0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(181,146,76,0.2);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.35rem;
+    font-weight: 400; letter-spacing: 0.08em; color: #fff;
+    transition: color 0.4s; text-decoration: none;
+  }
+  nav.scrolled .nav-logo { color: var(--deep); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: rgba(255,255,255,0.85); text-decoration: none; transition: color 0.3s;
+  }
+  nav.scrolled .nav-links a { color: var(--text-muted); }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    height: 100vh; min-height: 600px; position: relative;
+    display: flex; flex-direction: column; justify-content: center;
+    align-items: center; text-align: center; overflow: hidden;
+    background: #1e2a18;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background-image: url('images/hero.jpg');
+    background-size: cover; background-position: center;
+    transform: scale(1.04);
+    animation: heroZoom 12s ease-out forwards;
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom,
+      rgba(10,15,8,0.4) 0%,
+      rgba(10,15,8,0.1) 45%,
+      rgba(10,15,8,0.6) 100%);
+  }
+  @keyframes heroZoom {
+    from { transform: scale(1.04); }
+    to   { transform: scale(1.00); }
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    opacity: 0; animation: fadeUp 1.2s ease 0.5s forwards;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-eyebrow {
+    font-size: 0.68rem; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.2rem;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 9vw, 7.5rem);
+    font-weight: 300; line-height: 0.95; color: #fff; margin-bottom: 0.25em;
+  }
+  .hero-title em { font-style: italic; }
+  .hero-sub {
+    font-size: 0.75rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: rgba(255,255,255,0.65); margin-bottom: 2.8rem;
+  }
+  .hero-cta {
+    display: inline-block; padding: 0.85rem 2.4rem;
+    border: 1px solid rgba(255,255,255,0.5); color: #fff;
+    text-decoration: none; font-size: 0.7rem;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    transition: all 0.3s;
+  }
+  .hero-cta:hover { border-color: var(--gold); color: var(--gold); background: rgba(255,255,255,0.05); }
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 50%;
+    transform: translateX(-50%); z-index: 2;
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    color: rgba(255,255,255,0.45);
+    font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase;
+    animation: bobble 2.2s ease-in-out infinite;
+  }
+  .hero-scroll::before {
+    content: ''; display: block; width: 1px; height: 3rem;
+    background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.35));
+  }
+  @keyframes bobble {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50%      { transform: translateX(-50%) translateY(7px); }
+  }
+
+  /* INTRO BAND */
+  .intro-band {
+    background: var(--moss); text-align: center; padding: 3rem 2rem;
+  }
+  .intro-band p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem); font-style: italic;
+    font-weight: 300; max-width: 700px; margin: 0 auto;
+    line-height: 1.7; color: rgba(237,229,208,0.88);
+  }
+  .gold-rule { width: 40px; height: 1px; background: var(--gold); margin: 1.2rem auto; }
+
+  /* LABELS / TITLES */
+  .section-label {
+    font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.8rem; display: block;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 300; line-height: 1.1; color: var(--deep); margin-bottom: 1.5rem;
+  }
+  .section-title em { font-style: italic; color: var(--river); }
+  .section-body { font-size: 0.95rem; line-height: 1.9; color: var(--text-muted); max-width: 500px; }
+
+  /* ABOUT */
+  .about-outer { background: var(--warm-white); }
+  .about {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 6rem; align-items: center;
+    padding: 7rem 3rem;
+  }
+  .about-image-wrap { position: relative; }
+  .about-img-main { width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block; }
+  .about-img-accent {
+    position: absolute; bottom: -1.5rem; right: -1.5rem;
+    width: 55%; aspect-ratio: 4/3; object-fit: cover;
+    border: 5px solid var(--warm-white);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.18);
+  }
+  .stars { display: flex; gap: 3px; margin-bottom: 2rem; color: var(--gold); font-size: 0.9rem; align-items: center; }
+  .stars span { font-size: 0.75rem; color: var(--text-muted); margin-left: 0.6rem; font-weight: 300; }
+  blockquote {
+    font-family: 'Cormorant Garamond', serif; font-style: italic;
+    font-size: 1.15rem; line-height: 1.7; color: var(--river);
+    border-left: 2px solid var(--gold); padding-left: 1.2rem; margin: 2rem 0;
+  }
+  .book-btn {
+    display: inline-block; margin-top: 2rem; padding: 1rem 2.8rem;
+    background: var(--moss); color: var(--cream); text-decoration: none;
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    transition: background 0.3s;
+  }
+  .book-btn:hover { background: var(--river); }
+
+  /* MENU */
+  .menu-section { background: var(--deep); padding: 7rem 2rem; text-align: center; }
+  .menu-section .section-body {
+    color: rgba(237,229,208,0.5); margin: 0 auto 4rem; text-align: center;
+  }
+  .menu-grid {
+    max-width: 900px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    border: 1px solid rgba(181,146,76,0.25);
+  }
+  .menu-cat {
+    padding: 3rem 2.5rem; text-align: left;
+    border-right: 1px solid rgba(181,146,76,0.2);
+    border-bottom: 1px solid rgba(181,146,76,0.2);
+  }
+  .menu-cat:nth-child(even) { border-right: none; }
+  .menu-cat:nth-last-child(-n+2) { border-bottom: none; }
+  .menu-cat-title {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.25rem;
+    color: var(--gold); margin-bottom: 1.5rem; padding-bottom: 0.8rem;
+    border-bottom: 1px solid rgba(181,146,76,0.2);
+  }
+  .mi { margin-bottom: 1.2rem; }
+  .mi-name { font-size: 0.85rem; letter-spacing: 0.04em; color: var(--cream); margin-bottom: 0.2rem; }
+  .mi-desc { font-size: 0.75rem; color: rgba(237,229,208,0.42); line-height: 1.5; }
+  .mi-price { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--gold); margin-top: 0.3rem; }
+  .menu-note {
+    margin-top: 3rem; font-size: 0.68rem; letter-spacing: 0.14em;
+    text-transform: uppercase; color: rgba(237,229,208,0.3);
+  }
+
+  /* GALLERY */
+  .gallery-section { padding: 7rem 2rem; background: var(--parchment); }
+  .gallery-header { text-align: center; margin-bottom: 4rem; }
+  .gallery-grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem;
+  }
+  .g-item { overflow: hidden; }
+  .g-item img {
+    width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block;
+    transition: transform 0.6s ease;
+  }
+  .g-item:hover img { transform: scale(1.05); }
+
+  /* EXPERIENCE */
+  .exp-outer { background: var(--warm-white); }
+  .experience {
+    max-width: 1100px; margin: 0 auto; padding: 7rem 3rem;
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 3rem;
+  }
+  .exp-card {
+    text-align: center; padding: 2.5rem 1.5rem;
+    border: 1px solid rgba(61,74,46,0.12);
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .exp-card:hover { border-color: var(--gold); box-shadow: 0 8px 32px rgba(0,0,0,0.06); }
+  .exp-icon { font-size: 1.8rem; margin-bottom: 1.2rem; }
+  .exp-card h3 {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.3rem;
+    font-weight: 400; color: var(--deep); margin-bottom: 0.8rem;
+  }
+  .exp-card p { font-size: 0.83rem; line-height: 1.8; color: var(--text-muted); }
+
+  /* REVIEWS */
+  .reviews-section { background: var(--moss); padding: 7rem 2rem; text-align: center; }
+  .reviews-section .section-title { color: var(--cream); }
+  .reviews-grid {
+    max-width: 1100px; margin: 3.5rem auto 0;
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem;
+  }
+  .review-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(237,229,208,0.12);
+    padding: 2.2rem; text-align: left;
+  }
+  .review-stars { color: var(--gold); font-size: 0.8rem; margin-bottom: 1rem; letter-spacing: 2px; }
+  .review-text {
+    font-family: 'Cormorant Garamond', serif; font-style: italic;
+    font-size: 1.05rem; line-height: 1.7; color: var(--parchment); margin-bottom: 1.2rem;
+  }
+  .review-author { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(237,229,208,0.38); }
+
+  /* VISIT */
+  .visit-outer { background: var(--warm-white); }
+  .visit-section {
+    max-width: 1100px; margin: 0 auto; padding: 7rem 3rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start;
+  }
+  .hours-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0.8rem 0; border-bottom: 1px solid rgba(0,0,0,0.07); font-size: 0.85rem;
+  }
+  .hours-row:last-child { border-bottom: none; }
+  .day { color: var(--text-muted); }
+  .time { color: var(--deep); font-weight: 400; }
+  .closed { color: rgba(107,99,85,0.32); }
+  .visit-map { width: 100%; height: 280px; margin-top: 1.5rem; overflow: hidden; }
+  .visit-map iframe { width: 100%; height: 100%; border: none; filter: sepia(20%) contrast(96%); }
+  .contact-row {
+    display: flex; align-items: center; gap: 0.8rem;
+    font-size: 0.85rem; color: var(--text-muted); margin-top: 1rem;
+  }
+  .contact-row .ico { color: var(--gold); }
+
+  /* FOOTER */
+  footer {
+    background: var(--deep); color: rgba(237,229,208,0.38);
+    text-align: center; padding: 3rem 2rem;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.8rem;
+    font-weight: 300; color: var(--cream); letter-spacing: 0.08em;
+  }
+  footer p { font-size: 0.7rem; letter-spacing: 0.1em; margin-top: 0.8rem; }
+  .footer-rule { width: 40px; height: 1px; background: var(--gold); margin: 1.2rem auto; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .about { grid-template-columns: 1fr; padding: 5rem 2rem; }
+    .about-image-wrap { max-width: 420px; margin: 0 auto; }
+    .about-img-accent { display: none; }
+    .menu-grid { grid-template-columns: 1fr; }
+    .menu-cat { border-right: none !important; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .experience { grid-template-columns: 1fr; max-width: 440px; }
+    .reviews-grid { grid-template-columns: 1fr; max-width: 520px; }
+    .visit-section { grid-template-columns: 1fr; gap: 3rem; }
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { gap: 1.5rem; }
+  }
+  @media (max-width: 600px) {
+    .gallery-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="nav-logo" href="#">Tia by the River</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#visit">Visit</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Louisburgh, Co. Mayo, Ireland</p>
+    <h1 class="hero-title">Tia by<br><em>the River</em></h1>
+    <p class="hero-sub">Fine dining on the banks of the Bunowen</p>
+    <a href="#menu" class="hero-cta">Explore the Menu</a>
+  </div>
+  <div class="hero-scroll">scroll</div>
+</section>
+
+<!-- QUOTE BAND -->
+<div class="intro-band">
+  <div class="gold-rule"></div>
+  <p>"Felt like we were personally being cooked for — best food we've had in Ireland so far."</p>
+  <div class="gold-rule"></div>
+</div>
+
+<!-- ABOUT -->
+<div class="about-outer" id="about">
+  <div class="about">
+    <div class="about-image-wrap">
+      <img class="about-img-main" src="images/about-main.jpg" alt="Intimate candlelit dining room at Tia">
+      <img class="about-img-accent" src="images/about-accent.jpg" alt="Beautifully plated seasonal dish">
+    </div>
+    <div>
+      <span class="section-label">Our Story</span>
+      <h2 class="section-title">Where the <em>river meets</em> the table</h2>
+      <div class="stars">★★★★★ <span>4.7 on Google · 52 reviews</span></div>
+      <p class="section-body">
+        Tucked along Bridge Street in Louisburgh, Tia by the River is an intimate dining experience shaped by the wild beauty of Connacht. Each evening we serve a thoughtfully crafted menu — fresh, seasonal, and deeply rooted in the landscape that surrounds us.
+      </p>
+      <blockquote>
+        "Had the most amazing 5-course taster menu in Tia. It was Michelin star quality — truly unforgettable."
+      </blockquote>
+      <p class="section-body">Open Friday through Sunday evenings. Booking strongly recommended.</p>
+      <a href="tel:+353877790810" class="book-btn">Reserve a Table</a>
+    </div>
+  </div>
+</div>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <span class="section-label">What We Serve</span>
+  <h2 class="section-title" style="color:var(--cream);max-width:600px;margin:0 auto 0.8rem;">
+    The <em style="color:var(--gold)">Tia</em> Experience
+  </h2>
+  <p class="section-body">A rotating seasonal menu celebrating local produce, wild ingredients and West of Ireland flavour.</p>
+  <div class="menu-grid">
+    <div class="menu-cat">
+      <div class="menu-cat-title">Starters</div>
+      <div class="mi"><div class="mi-name">House Marinated Olives</div><div class="mi-desc">Warm herbs, citrus zest, chilli — a Tia signature</div><div class="mi-price">€6</div></div>
+      <div class="mi"><div class="mi-name">Atlantic Crab Croquettes</div><div class="mi-desc">Brown butter aioli, micro herbs, lemon</div><div class="mi-price">€14</div></div>
+      <div class="mi"><div class="mi-name">Leek &amp; Potato Velouté</div><div class="mi-desc">Wild garlic oil, sourdough crisp</div><div class="mi-price">€9</div></div>
+      <div class="mi"><div class="mi-name">Seared Scallops</div><div class="mi-desc">Cauliflower purée, crispy capers, pancetta</div><div class="mi-price">€16</div></div>
+    </div>
+    <div class="menu-cat">
+      <div class="menu-cat-title">Mains</div>
+      <div class="mi"><div class="mi-name">Wild Connemara Lamb</div><div class="mi-desc">Braised shoulder, rosemary jus, seasonal roots</div><div class="mi-price">€28</div></div>
+      <div class="mi"><div class="mi-name">Pan-Roasted Hake</div><div class="mi-desc">Saffron butter, samphire, crushed potatoes</div><div class="mi-price">€25</div></div>
+      <div class="mi"><div class="mi-name">Wild Mushroom Risotto</div><div class="mi-desc">Foraged mushrooms, aged Parmesan, truffle (v)</div><div class="mi-price">€21</div></div>
+      <div class="mi"><div class="mi-name">Dry-Aged Irish Sirloin</div><div class="mi-desc">Bone marrow butter, hand-cut chips, watercress</div><div class="mi-price">€34</div></div>
+    </div>
+    <div class="menu-cat">
+      <div class="menu-cat-title">Desserts</div>
+      <div class="mi"><div class="mi-name">Dark Chocolate Fondant</div><div class="mi-desc">Salted caramel core, Connacht Gold cream</div><div class="mi-price">€9</div></div>
+      <div class="mi"><div class="mi-name">Seasonal Pavlova</div><div class="mi-desc">Wild berry compote, Chantilly, mint</div><div class="mi-price">€8</div></div>
+      <div class="mi"><div class="mi-name">Irish Cheese Board</div><div class="mi-desc">Selection of 3 cheeses, honeycomb, oatcakes</div><div class="mi-price">€13</div></div>
+    </div>
+    <div class="menu-cat">
+      <div class="menu-cat-title">The Tia Tasting Menu</div>
+      <div class="mi"><div class="mi-name">5-Course Experience</div><div class="mi-desc">Chef's selection from amuse-bouche to petit fours. A celebration of West of Ireland produce.</div><div class="mi-price">€65 per person</div></div>
+      <div class="mi" style="margin-top:1.5rem;"><div class="mi-name">Wine Pairing</div><div class="mi-desc">Sommelier-selected wines to accompany each course</div><div class="mi-price">+€38 per person</div></div>
+    </div>
+  </div>
+  <p class="menu-note">Menu changes seasonally · Please inform us of any allergies when booking</p>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="gallery">
+  <div class="gallery-header">
+    <span class="section-label">A Taste of Tia</span>
+    <h2 class="section-title">From our <em>kitchen</em></h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="g-item"><img src="images/gallery-1.jpg" alt="Starters at Tia"></div>
+    <div class="g-item"><img src="images/gallery-2.jpg" alt="Main course"></div>
+    <div class="g-item"><img src="images/gallery-3.jpg" alt="Dessert creation"></div>
+    <div class="g-item"><img src="images/gallery-4.jpg" alt="The kitchen"></div>
+    <div class="g-item"><img src="images/gallery-5.jpg" alt="Wine and pairings"></div>
+    <div class="g-item"><img src="images/gallery-6.jpg" alt="River view Louisburgh"></div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<div class="exp-outer">
+  <div class="experience">
+    <div class="exp-card">
+      <div class="exp-icon">🌿</div>
+      <h3>Seasonal &amp; Local</h3>
+      <p>Built around what's fresh, foraged and locally sourced — changing with the seasons to offer the very best of the West.</p>
+    </div>
+    <div class="exp-card">
+      <div class="exp-icon">🕯️</div>
+      <h3>Intimate Dining</h3>
+      <p>With just a handful of tables, Tia offers a genuinely personal experience. Every guest is treated as a friend at our table.</p>
+    </div>
+    <div class="exp-card">
+      <div class="exp-icon">🍷</div>
+      <h3>The Tasting Menu</h3>
+      <p>Our 5-course Tia Experience is the way to fully immerse yourself in what we do. Paired wines available on request.</p>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<section class="reviews-section">
+  <span class="section-label" style="color:var(--gold)">Guest Voices</span>
+  <h2 class="section-title">What our <em style="color:var(--gold)">guests</em> say</h2>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Their olive appetizer is TO DIE FOR! I'd come all the way to Ireland just to have dinner there again. The service was excellent. Overall a 13/10."</p>
+      <div class="review-author">— Google Review</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"I have eaten here a few times. Every time is better than the last. The food is spectacular quality and so reasonably priced. I can't wait to go back."</p>
+      <div class="review-author">— Google Review</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Wonderful food and service by Anna and Eva. Highly recommend the Tia Experience tasting menu — best food we have had in Ireland so far!"</p>
+      <div class="review-author">— Google Review</div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<div class="visit-outer" id="visit">
+  <div class="visit-section">
+    <div>
+      <span class="section-label">Find Us</span>
+      <h2 class="section-title">Come <em>visit</em></h2>
+      <p class="section-body" style="margin-bottom:1.5rem;">We're on Bridge Street in the heart of Louisburgh, overlooking the Bunowen River.</p>
+      <div class="contact-row"><span class="ico">📍</span><span>Bridge St, Louisburgh, Co. Mayo, Ireland</span></div>
+      <div class="contact-row"><span class="ico">📞</span><a href="tel:+353877790810" style="color:var(--text-muted);text-decoration:none;">+353 87 779 0810</a></div>
+      <div class="visit-map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2000!2d-9.8097517!3d53.7627473!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x485941ab40649e8d%3A0x7194879ee494880e!2sTia%20by%20the%20river!5e0!3m2!1sen!2sie!4v1710000000000" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+    <div>
+      <span class="section-label">Opening Hours</span>
+      <h2 class="section-title" style="margin-bottom:2rem;">When <em>to visit</em></h2>
+      <div class="hours-row"><span class="day">Monday</span><span class="closed">Closed</span></div>
+      <div class="hours-row"><span class="day">Tuesday</span><span class="closed">Closed</span></div>
+      <div class="hours-row"><span class="day">Wednesday</span><span class="closed">Closed</span></div>
+      <div class="hours-row"><span class="day">Thursday</span><span class="closed">Closed</span></div>
+      <div class="hours-row"><span class="day">Friday</span><span class="time">5:00 PM – 8:00 PM</span></div>
+      <div class="hours-row"><span class="day">Saturday</span><span class="time">5:00 PM – 8:00 PM</span></div>
+      <div class="hours-row"><span class="day">Sunday</span><span class="time">5:00 PM – 8:00 PM</span></div>
+      <p style="font-size:0.78rem;color:var(--text-muted);margin-top:1.5rem;line-height:1.7;">Booking strongly recommended. We operate a small, intimate dining room and fill quickly on weekends.</p>
+      <a href="tel:+353877790810" class="book-btn">Reserve by Phone</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Tia by the River</div>
+  <div class="footer-rule"></div>
+  <p>Bridge St · Louisburgh · Co. Mayo · Ireland</p>
+  <p>+353 87 779 0810</p>
+  <p style="margin-top:1.5rem;font-size:0.6rem;opacity:0.45;letter-spacing:0.06em;">Open Fri – Sun · 5pm – 8pm · Booking Recommended</p>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+</script>
+</body>
+</html>
